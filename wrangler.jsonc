@@ -1,0 +1,28 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "nextjs-cms-template",
+  "main": "worker.ts",
+  "compatibility_date": "2026-11-25",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "binding": "ASSETS", "directory": ".open-next/assets" },
+  "observability": { "enabled": true },
+  // Local development. Replace database_id values with real ones before deploying (see README).
+  "d1_databases": [
+    { "binding": "DB", "database_name": "nextjs-cms-template-local", "database_id": "00000000-0000-0000-0000-000000000001", "migrations_dir": "database/migrations" }
+  ],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "nextjs-cms-template-local" }],
+  "env": {
+    "test": {
+      "d1_databases": [{ "binding": "DB", "database_name": "nextjs-cms-template-test", "database_id": "00000000-0000-0000-0000-000000000004", "migrations_dir": "database/migrations" }],
+      "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "nextjs-cms-template-test" }]
+    },
+    "staging": {
+      "d1_databases": [{ "binding": "DB", "database_name": "nextjs-cms-template-staging", "database_id": "00000000-0000-0000-0000-000000000002", "migrations_dir": "database/migrations" }],
+      "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "nextjs-cms-template-staging" }]
+    },
+    "production": {
+      "d1_databases": [{ "binding": "DB", "database_name": "nextjs-cms-template-production", "database_id": "00000000-0000-0000-0000-000000000003", "migrations_dir": "database/migrations" }],
+      "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "nextjs-cms-template-production" }]
+    }
+  }
+}

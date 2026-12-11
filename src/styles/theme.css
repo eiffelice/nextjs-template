@@ -1,0 +1,19 @@
+/* Rebrand a website by editing these colours. Every other shade is mixed from them. */
+:root {
+  --brand: #2f4b8f;
+  --accent: #f2a93b;
+  --ink: #171a21;
+  --muted: #545b69;
+  --paper: #fff;
+  --radius: 17px;
+  --font: 'Inter Variable', 'Noto Sans Thai Variable', system-ui, sans-serif;
+
+  --brand-strong: color-mix(in srgb, var(--brand) 78%, #000);
+  --brand-deep: color-mix(in srgb, var(--brand) 62%, #000);
+  --brand-muted: color-mix(in srgb, var(--brand) 45%, #fff);
+  --on-brand-soft: color-mix(in srgb, var(--brand) 10%, #fff);
+  --surface: color-mix(in srgb, var(--brand) 4%, #fff);
+  --tint: color-mix(in srgb, var(--brand) 9%, #fff);
+  --line: color-mix(in srgb, var(--brand) 14%, #fff);
+  --line-strong: color-mix(in srgb, var(--brand) 32%, #fff);
+}
